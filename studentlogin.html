@@ -1,0 +1,79 @@
+
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Student Login</title>
+    <link rel="stylesheet" href="style.css">
+    <script src="data.js"></script>
+</head>
+
+<body>
+
+<div class="login-container">
+
+    <!-- Login Form -->
+    <div class="login-form">
+
+        <h2>Student Login</h2>
+
+        <p>Name:<br>
+        <input type="text" id="name"></p>
+
+        <p>Token Number:<br>
+        <input type="text" id="token"></p>
+
+        <button onclick="login()">Login</button>
+        <button onclick="logout()">Logout</button>
+
+        <p class="msg" id="msg"></p>
+
+    </div>
+
+    <!-- Image on Right Side -->
+    <div class="login-image">
+        <img src="F:\kisha coding\stdlg.png"  alt="Student Login">
+    </div>
+
+</div>
+
+<script>
+
+    function login() {
+
+        var name = document.getElementById("name").value;
+        var token = document.getElementById("token").value;
+
+        if (name == "" || token == "") {
+
+            document.getElementById("msg").innerHTML =
+            "Please enter name and token number.";
+
+            return;
+        }
+
+        saveUser({
+            name: name,
+            token: token,
+            role: "Student"
+        });
+
+        document.getElementById("msg").innerHTML =
+        "Login successful. Welcome " + name +
+        " (Token No: " + token +
+        "). Now go to Order Food page.";
+
+    }
+
+    function logout() {
+
+        removeUser();
+
+        document.getElementById("msg").innerHTML =
+        "You are logged out.";
+
+    }
+
+</script>
+
+</body>
+</html>

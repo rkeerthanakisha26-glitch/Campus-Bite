@@ -1,0 +1,112 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Order Food</title>
+    <link rel="stylesheet" href="style.css">
+    <script src="data.js"></script>
+</head>
+
+<body>
+    <h2>Order Food</h2>
+
+    <p id="notLogged"></p>
+
+    <div id="orderPart" style="display:none;">
+        <p id="who"></p>
+        <table id="menuTable"></table>
+        <br>
+        <button onclick="placeOrder()">Place Order</button>
+        <p class="msg" id="msg"></p>
+    </div>
+
+    <script>
+        var user = getUser();
+
+        if (user == null || user.role == "Staff") {
+            document.getElementById("notLogged").innerHTML =
+                "Please login as Student or Teacher first.";
+        } else {
+            document.getElementById("orderPart").style.display = "block";
+            document.getElementById("who").innerHTML =
+                "Name: " + user.name + " | Token No: " + user.token + " | " + user.role;
+            showMenu();
+        }
+
+        function showMenu() {
+            var menu = getMenu();
+            var text = "<tr><th>Food</th><th>Rate (Rs.)</th><th>Available</th><th>Quantity</th></tr>";
+
+            for (var i = 0; i < menu.length; i++) {
+                text += "<tr><td>" + menu[i].name + "</td><td>" + menu[i].price +
+                    "</td><td>" + menu[i].stock + "</td>";
+
+                if (menu[i].stock == 0) {
+                    text += "<td>Sold out</td></tr>";
+                } else {
+                    text += "<td><input type='number' min='0' value='0' style='width:60px' id='qty" + i + "'></td></tr>";
+                }
+            }
+
+            document.getElementById("menuTable").innerHTML = text;
+        }
+
+        function placeOrder() {
+            var menu = getMenu();
+            var items = "";
+            var total = 0;
+            var count = 0;
+
+            for (var i = 0; i < menu.length; i++) {
+                var box = document.getElementById("qty" + i);
+                if (box == null) {
+                    continue;
+                }
+
+                var qty = Number(box.value);
+
+                if (qty > menu[i].stock) {
+                    document.getElementById("msg").innerHTML =
+                        "Only " + menu[i].stock + " " + menu[i].name + " available.";
+                    return;
+                }
+
+                if (qty > 0) {
+                    items = items + menu[i].name + " x " + qty + ", ";
+                    total = total + qty * menu[i].price;
+                    count = count + qty;
+                    menu[i].stock = menu[i].stock - qty;
+                }
+            }
+
+            if (count == 0) {
+                document.getElementById("msg").innerHTML = "Please select at least one item.";
+                return;
+            }
+
+            // approximate time = 5 minutes + 2 minutes for each item
+            var minutes = 5 + 2 * count;
+
+            var orders = getOrders();
+            orders.push({
+                id: orders.length + 1,
+                name: user.name,
+                token: user.token,
+                role: user.role,
+                items: items,
+                total: total,
+                minutes: minutes,
+                time: new Date().toLocaleTimeString(),
+                status: "Pending"
+            });
+
+            saveMenu(menu);
+            saveOrders(orders);
+            showMenu();
+
+            document.getElementById("msg").innerHTML =
+                "Order placed. Total amount is Rs." + total +
+                ". Approximate time: " + minutes + " minutes.";
+        }
+    </script>
+</body>
+</html>

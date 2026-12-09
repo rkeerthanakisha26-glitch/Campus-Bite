@@ -1,0 +1,30 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Food Menu</title>
+    <link rel="stylesheet" href="style.css">
+    <script src="data.js"></script>
+</head>
+
+<body>
+    <h2>Food Menu</h2>
+
+    <table id="menuTable"></table>
+
+    <script>
+        var menu = getMenu();
+        var text = "<tr><th>Food</th><th>Category</th><th>Rate (Rs.)</th><th>Available</th></tr>";
+
+        for (var i = 0; i < menu.length; i++) {
+            var left = menu[i].stock;
+            if (left == 0) {
+                left = "Sold out";
+            }
+            text += "<tr><td>" + menu[i].name + "</td><td>" + menu[i].category +
+                "</td><td>" + menu[i].price + "</td><td>" + left + "</td></tr>";
+        }
+
+        document.getElementById("menuTable").innerHTML = text;
+    </script>
+</body>
+</html>

@@ -1,0 +1,73 @@
+
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Contact</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+
+<body>
+
+<div class="contact-container">
+
+    <!-- Contact Details -->
+    <div class="contact-details">
+
+        <h2>Contact Us</h2>
+
+        <p><b>Canteen Manager:</b> Mr. Ravi</p>
+
+        <p><b>Phone:</b> 98765 43210</p>
+
+        <p><b>Email:</b> canteen@mycollege.edu</p>
+
+        <h3>We value your feedback!</h3>
+
+        <p>Share your suggestions and help us improve our canteen service.</p>
+
+    </div>
+
+    <!-- Feedback Form -->
+    <div class="feedback-form">
+
+        <h3>Send Your Feedback</h3>
+
+        <p>Your Name:<br>
+        <input type="text" id="fname"></p>
+
+        <p>Message:<br>
+        <textarea id="fmsg" rows="5" cols="35"></textarea></p>
+
+        <button onclick="send()">Send</button>
+
+        <p class="msg" id="msg"></p>
+
+    </div>
+
+</div>
+
+<script>
+
+    function send() {
+
+        var n = document.getElementById("fname").value;
+        var m = document.getElementById("fmsg").value;
+
+        if (n == "" || m == "") {
+
+            document.getElementById("msg").innerHTML =
+            "Please fill both fields.";
+
+        } else {
+
+            document.getElementById("msg").innerHTML =
+            "Thank you " + n + ", we got your feedback.";
+
+        }
+
+    }
+
+</script>
+
+</body>
+</html>
